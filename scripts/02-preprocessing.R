@@ -12,7 +12,7 @@ library(tidyverse)
 DATA <- here("data")
 
 # Loading Data =================================================================
-abstracts <- read_feather(here(ACTIVE_DATA, "abstracts.feather"))
+abstracts <- read_feather(here(DATA, "abstracts.feather"))
 
 # Text Preprocessing ===========================================================
 spacy_initialize(model = "en_core_sci_md")
@@ -24,10 +24,10 @@ normalized_tokens <- abstracts %>%
               additional_attributes = c("is_stop", "like_email", "like_url"),
               multithreaded = TRUE)
 
-entities <- entity_extract(normalized_tokens)
+entities <- entity_consolidate(normalized_tokens)
 
 spacy_finalize()
 
 # Saving Preprocessed Data =====================================================
-write_feather(normalized_tokens, here(DATA, "normalized_tokens.feather"))
-write_feather(entities, here(DATA, "entities.feather"))
+write_rds(normalized_tokens, here(DATA, "preprocessed", "normalized_tokens.rds"))
+write_rds(entities, here(DATA, "preprocessed", "entities.rds"))
