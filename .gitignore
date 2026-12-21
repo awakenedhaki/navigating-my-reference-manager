@@ -1,5 +1,10 @@
-# Misc.
-/data/
+# macOS system files
+.DS_Store
+._*
+
+# Data: track raw inputs only; derived data is reproducible from scripts/
+/data/*
+!/data/raw/
 
 # History files
 .Rhistory
